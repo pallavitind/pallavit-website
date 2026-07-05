@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Pallavit — Natural Gemstones, Fine Silver Jewelry & Block Print Textiles. Authentic, handcrafted, worldwide shipping from USA.">
+<title>Pallavit — Gemstones, Jewelry & Block Prints</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --emerald:#0D3B2E;
+  --emerald-mid:#1A5C45;
+  --emerald-light:#2D8C6A;
+  --gold:#C9A84C;
+  --gold-light:#E8D5A3;
+  --gold-pale:#FBF6E9;
+  --terra:#C4673A;
+  --terra-light:#E8A882;
+  --terra-pale:#FBF0EA;
+  --cream:#FAF7F2;
+  --cream-dark:#F0EBE1;
+  --ink:#1A1208;
+  --ink-soft:#5C4F3A;
+  --slate:#8A8070;
+  --white:#FFFFFF;
+  --border:#E8E0D0;
+  --radius:14px;
+  --shadow:0 4px 24px rgba(13,59,46,0.08);
+  --shadow-lg:0 12px 48px rgba(13,59,46,0.14);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{background:var(--cream);color:var(--ink);font-family:'Inter',sans-serif;overflow-x:hidden;}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(13,59,46,0.97);backdrop-filter:blur(12px);
+  padding:0 5%;height:68px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid rgba(201,168,76,0.2);
+}
+.nav-brand{
+  font-family:'Cormorant Garamond',serif;font-weight:600;font-size:26px;
+  color:var(--cream);letter-spacing:0.02em;text-decoration:none;
+}
+.nav-brand span{color:var(--gold);}
+.nav-links{display:flex;gap:32px;align-items:center;}
+.nav-links a{
+  color:rgba(250,247,242,0.8);text-decoration:none;font-size:14px;font-weight:500;
+  letter-spacing:0.02em;transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--gold);}
+.nav-cta{
+  background:var(--gold);color:var(--emerald)!important;
+  padding:9px 20px;border-radius:8px;font-weight:700!important;
+  transition:background 0.2s!important;
+}
+.nav-cta:hover{background:var(--gold-light)!important;}
+.nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:4px;}
+.nav-toggle span{display:block;width:24px;height:2px;background:var(--cream);margin:5px 0;transition:all 0.3s;}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  background:linear-gradient(145deg, var(--emerald) 0%, #071F18 60%, #0A2B20 100%);
+  padding:120px 5% 80px;
+}
+.hero-canvas{position:absolute;inset:0;opacity:0.12;}
+.hero-content{position:relative;z-index:2;max-width:760px;text-align:center;}
+.hero-eyebrow{
+  font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:20px;
+  display:flex;align-items:center;justify-content:center;gap:12px;
+}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';width:40px;height:1px;background:var(--gold);opacity:0.5;}
+h1{
+  font-family:'Cormorant Garamond',serif;font-weight:300;
+  font-size:clamp(42px,7vw,88px);line-height:1.05;
+  color:var(--cream);letter-spacing:-0.01em;margin-bottom:24px;
+}
+h1 em{font-style:italic;color:var(--gold);}
+.hero-sub{
+  font-size:clamp(15px,2vw,18px);color:rgba(250,247,242,0.75);
+  line-height:1.7;max-width:520px;margin:0 auto 40px;font-weight:300;
+}
+.hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.btn-primary{
+  background:var(--gold);color:var(--emerald);padding:14px 32px;border-radius:10px;
+  font-weight:700;font-size:15px;text-decoration:none;letter-spacing:0.01em;
+  transition:all 0.2s;display:inline-flex;align-items:center;gap:8px;
+  box-shadow:0 4px 20px rgba(201,168,76,0.3);
+}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-1px);}
+.btn-outline{
+  border:1.5px solid rgba(250,247,242,0.4);color:var(--cream);padding:14px 32px;
+  border-radius:10px;font-weight:500;font-size:15px;text-decoration:none;
+  transition:all 0.2s;display:inline-flex;align-items:center;gap:8px;
+}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+.hero-scroll{
+  position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
+  color:rgba(250,247,242,0.4);font-size:12px;font-family:'JetBrains Mono',monospace;
+  letter-spacing:0.1em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:8px;
+}
+.scroll-line{width:1px;height:40px;background:rgba(201,168,76,0.4);animation:scrollPulse 2s ease-in-out infinite;}
+@keyframes scrollPulse{0%,100%{opacity:0.3;transform:scaleY(0.6);}50%{opacity:1;transform:scaleY(1);}}
+
+/* ── SHARED SECTION STYLES ── */
+section{padding:100px 5%;}
+.section-tag{
+  font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.18em;
+  text-transform:uppercase;margin-bottom:16px;display:inline-block;
+}
+.section-tag.gold{color:var(--gold);}
+.section-tag.terra{color:var(--terra);}
+.section-tag.emerald{color:var(--emerald-mid);}
+h2{
+  font-family:'Cormorant Garamond',serif;font-weight:500;
+  font-size:clamp(32px,5vw,56px);line-height:1.1;letter-spacing:-0.01em;margin-bottom:20px;
+}
+.section-intro{font-size:17px;color:var(--ink-soft);line-height:1.75;max-width:560px;font-weight:300;}
+.divider{width:60px;height:2px;margin:24px 0;border-radius:1px;}
+.divider.gold{background:var(--gold);}
+.divider.terra{background:var(--terra);}
+.divider.emerald{background:var(--emerald-mid);}
+
+/* ── ABOUT ── */
+.about{background:var(--white);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;max-width:1100px;margin:0 auto;}
+.about-text{}
+.about-values{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px;}
+.value-card{
+  background:var(--cream);border-radius:12px;padding:20px;
+  border:1px solid var(--border);
+}
+.value-icon{font-size:24px;margin-bottom:10px;}
+.value-title{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:17px;margin-bottom:6px;}
+.value-desc{font-size:13px;color:var(--ink-soft);line-height:1.6;}
+.about-visual{
+  background:linear-gradient(145deg, var(--emerald) 0%, #071F18 100%);
+  border-radius:20px;padding:50px 40px;text-align:center;color:var(--cream);
+  position:relative;overflow:hidden;
+}
+.about-visual-gem{font-size:80px;margin-bottom:20px;display:block;}
+.about-visual h3{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:400;margin-bottom:12px;}
+.about-visual p{font-size:14px;opacity:0.75;line-height:1.7;}
+.about-stats{display:flex;gap:30px;justify-content:center;margin-top:30px;flex-wrap:wrap;}
+.stat{text-align:center;}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:600;color:var(--gold);}
+.stat-label{font-size:12px;opacity:0.65;margin-top:4px;font-family:'JetBrains Mono',monospace;letter-spacing:0.05em;}
+
+/* ── GEMS SECTION ── */
+.gems-section{background:var(--gold-pale);}
+.gems-header{max-width:1100px;margin:0 auto 60px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;}
+.gems-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1100px;margin:0 auto;}
+.gem-card{
+  background:var(--white);border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow);border:1px solid var(--border);
+  transition:transform 0.25s ease,box-shadow 0.25s ease;
+  cursor:pointer;
+}
+.gem-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);}
+.gem-card-img{
+  height:220px;display:flex;align-items:center;justify-content:center;
+  font-size:64px;position:relative;overflow:hidden;
+}
+.gem-card-img.emerald-bg{background:linear-gradient(145deg,#0D3B2E,#1A5C45);}
+.gem-card-img.ruby-bg{background:linear-gradient(145deg,#4A0E1A,#8B1A2A);}
+.gem-card-img.sapphire-bg{background:linear-gradient(145deg,#0A1A4A,#1A3A8B);}
+.gem-card-img.amethyst-bg{background:linear-gradient(145deg,#2D1B4E,#5C3D8B);}
+.gem-card-img.silver-bg{background:linear-gradient(145deg,#3A3A3A,#6A6A6A);}
+.gem-card-img.custom-bg{background:linear-gradient(145deg,#3B2A0D,#8B6A1A);}
+.gem-card-img .gem-emoji{position:relative;z-index:2;filter:drop-shadow(0 4px 12px rgba(0,0,0,0.3));}
+.gem-badge{
+  position:absolute;top:12px;right:12px;
+  background:rgba(201,168,76,0.9);color:var(--emerald);
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;
+  padding:4px 10px;border-radius:6px;letter-spacing:0.05em;
+}
+.gem-card-body{padding:20px;}
+.gem-card-name{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:20px;margin-bottom:6px;}
+.gem-card-desc{font-size:13px;color:var(--ink-soft);line-height:1.6;margin-bottom:14px;}
+.gem-card-tags{display:flex;gap:6px;flex-wrap:wrap;}
+.gem-tag{
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  padding:3px 9px;border-radius:6px;background:var(--gold-pale);
+  color:var(--ink-soft);border:1px solid var(--gold-light);
+}
+.gems-cta{text-align:center;margin-top:48px;}
+
+/* ── SWEING STUDIO SECTION ── */
+.sweing-section{background:var(--terra-pale);}
+.sweing-header{max-width:1100px;margin:0 auto 60px;}
+.sweing-brand{
+  display:inline-flex;align-items:center;gap:12px;
+  background:var(--terra);color:var(--white);
+  padding:8px 18px;border-radius:8px;margin-bottom:24px;
+}
+.sweing-brand-name{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;}
+.sweing-brand-tag{font-family:'JetBrains Mono',monospace;font-size:10px;opacity:0.8;letter-spacing:0.08em;}
+.sweing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1100px;margin:0 auto;}
+.sweing-card{
+  background:var(--white);border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow);border:1px solid rgba(196,103,58,0.15);
+  transition:transform 0.25s ease,box-shadow 0.25s ease;
+}
+.sweing-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);}
+.sweing-card-img{
+  height:200px;display:flex;align-items:center;justify-content:center;
+  font-size:60px;
+}
+.block1{background:linear-gradient(145deg,#8B3A1A,#C4673A);}
+.block2{background:linear-gradient(145deg,#1A3A5C,#2D6B8B);}
+.block3{background:linear-gradient(145deg,#3A1A5C,#6B2D8B);}
+.sweing-card-body{padding:20px;}
+.sweing-card-name{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:19px;margin-bottom:6px;}
+.sweing-card-desc{font-size:13px;color:var(--ink-soft);line-height:1.6;}
+.coming-soon-banner{
+  background:rgba(196,103,58,0.1);border:1.5px dashed var(--terra-light);
+  border-radius:12px;padding:30px;text-align:center;margin-top:40px;max-width:1100px;margin-left:auto;margin-right:auto;
+}
+.coming-soon-banner h3{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--terra);margin-bottom:8px;}
+.coming-soon-banner p{font-size:14px;color:var(--ink-soft);}
+
+/* ── WHY PALLAVIT ── */
+.why-section{background:var(--emerald);color:var(--cream);padding:100px 5%;}
+.why-inner{max-width:1100px;margin:0 auto;}
+.why-section h2{color:var(--cream);}
+.why-section .section-intro{color:rgba(250,247,242,0.75);}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:60px;}
+.why-card{
+  background:rgba(255,255,255,0.06);border-radius:14px;padding:28px 24px;
+  border:1px solid rgba(201,168,76,0.15);text-align:center;
+  transition:background 0.2s;
+}
+.why-card:hover{background:rgba(255,255,255,0.1);}
+.why-icon{font-size:36px;margin-bottom:16px;display:block;}
+.why-title{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;margin-bottom:10px;color:var(--gold);}
+.why-desc{font-size:13.5px;color:rgba(250,247,242,0.7);line-height:1.65;}
+
+/* ── INQUIRY SECTION ── */
+.inquiry-section{background:var(--white);padding:100px 5%;}
+.inquiry-inner{max-width:900px;margin:0 auto;}
+.inquiry-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:50px;}
+.contact-methods{display:flex;flex-direction:column;gap:16px;}
+.contact-card{
+  display:flex;align-items:center;gap:16px;padding:20px;
+  border-radius:12px;border:1.5px solid var(--border);text-decoration:none;
+  color:var(--ink);transition:all 0.2s;
+}
+.contact-card:hover{border-color:var(--gold);background:var(--gold-pale);transform:translateX(4px);}
+.contact-icon{
+  width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-size:22px;flex-shrink:0;
+}
+.contact-icon.whatsapp{background:#25D36620;}
+.contact-icon.email{background:#EA433520;}
+.contact-icon.instagram{background:#E1306C20;}
+.contact-label{font-weight:700;font-size:15px;margin-bottom:3px;}
+.contact-sub{font-size:13px;color:var(--ink-soft);}
+.inquiry-form{display:flex;flex-direction:column;gap:14px;}
+.form-row{display:flex;gap:12px;}
+.form-field{display:flex;flex-direction:column;gap:6px;flex:1;}
+.form-field label{font-size:12.5px;font-weight:600;color:var(--ink-soft);letter-spacing:0.01em;}
+.form-field input,.form-field select,.form-field textarea{
+  font-family:'Inter',sans-serif;font-size:15px;padding:12px 14px;
+  border:1.5px solid var(--border);border-radius:10px;
+  background:var(--cream);color:var(--ink);width:100%;
+  transition:border-color 0.2s;
+}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{
+  outline:none;border-color:var(--emerald-mid);
+}
+.form-field select{appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%235C4F3A'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;padding-right:36px;}
+.form-field textarea{resize:none;}
+.form-submit{
+  background:var(--emerald);color:var(--cream);padding:14px 28px;border-radius:10px;
+  border:none;font-family:'Inter',sans-serif;font-weight:700;font-size:15px;cursor:pointer;
+  transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:8px;
+  margin-top:6px;
+}
+.form-submit:hover{background:var(--emerald-mid);transform:translateY(-1px);}
+.form-note{font-size:12px;color:var(--slate);text-align:center;margin-top:6px;line-height:1.5;}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--ink);color:var(--cream);padding:60px 5% 30px;
+}
+.footer-inner{max-width:1100px;margin:0 auto;}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:60px;margin-bottom:50px;}
+.footer-brand{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;margin-bottom:14px;}
+.footer-brand span{color:var(--gold);}
+.footer-desc{font-size:14px;color:rgba(250,247,242,0.6);line-height:1.75;max-width:300px;}
+.footer-social{display:flex;gap:12px;margin-top:20px;}
+.social-btn{
+  width:38px;height:38px;border-radius:8px;border:1px solid rgba(250,247,242,0.15);
+  display:flex;align-items:center;justify-content:center;font-size:16px;
+  text-decoration:none;transition:all 0.2s;color:var(--cream);
+}
+.social-btn:hover{border-color:var(--gold);background:rgba(201,168,76,0.1);}
+.footer-col h4{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;margin-bottom:16px;color:var(--gold);}
+.footer-col ul{list-style:none;}
+.footer-col ul li{margin-bottom:10px;}
+.footer-col ul li a{color:rgba(250,247,242,0.6);text-decoration:none;font-size:14px;transition:color 0.2s;}
+.footer-col ul li a:hover{color:var(--gold);}
+.footer-bottom{
+  border-top:1px solid rgba(250,247,242,0.1);padding-top:24px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:gap;gap:12px;
+  font-size:13px;color:rgba(250,247,242,0.4);
+}
+
+/* ── FLOATING WHATSAPP ── */
+.whatsapp-float{
+  position:fixed;bottom:28px;right:24px;z-index:90;
+  width:58px;height:58px;border-radius:50%;
+  background:#25D366;color:white;font-size:26px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 24px rgba(37,211,102,0.4);
+  text-decoration:none;transition:transform 0.2s,box-shadow 0.2s;
+  animation:waPop 0.5s 2s both;
+}
+.whatsapp-float:hover{transform:scale(1.1);box-shadow:0 8px 32px rgba(37,211,102,0.5);}
+@keyframes waPop{from{transform:scale(0);opacity:0;}to{transform:scale(1);opacity:1;}}
+.whatsapp-tooltip{
+  position:absolute;right:68px;top:50%;transform:translateY(-50%);
+  background:var(--ink);color:var(--cream);font-size:12px;font-weight:600;
+  padding:6px 12px;border-radius:8px;white-space:nowrap;pointer-events:none;
+  opacity:0;transition:opacity 0.2s;
+}
+.whatsapp-float:hover .whatsapp-tooltip{opacity:1;}
+
+/* ── MOBILE NAV ── */
+.mobile-nav{
+  display:none;position:fixed;top:68px;left:0;right:0;z-index:99;
+  background:var(--emerald);padding:20px 5%;flex-direction:column;gap:16px;
+  border-bottom:1px solid rgba(201,168,76,0.2);
+}
+.mobile-nav.open{display:flex;}
+.mobile-nav a{color:rgba(250,247,242,0.85);text-decoration:none;font-size:16px;font-weight:500;padding:8px 0;border-bottom:1px solid rgba(250,247,242,0.08);}
+
+/* ── ANIMATIONS ── */
+.fade-up{opacity:0;transform:translateY(30px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.fade-up.visible{opacity:1;transform:translateY(0);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .about-grid{grid-template-columns:1fr;gap:40px;}
+  .gems-grid{grid-template-columns:repeat(2,1fr);}
+  .sweing-grid{grid-template-columns:repeat(2,1fr);}
+  .why-grid{grid-template-columns:repeat(2,1fr);}
+  .inquiry-grid{grid-template-columns:1fr;gap:40px;}
+  .footer-top{grid-template-columns:1fr 1fr;gap:40px;}
+  .nav-links{display:none;}
+  .nav-toggle{display:block;}
+}
+@media(max-width:580px){
+  .gems-grid{grid-template-columns:1fr;}
+  .sweing-grid{grid-template-columns:1fr;}
+  .why-grid{grid-template-columns:1fr 1fr;}
+  .footer-top{grid-template-columns:1fr;}
+  .form-row{flex-direction:column;}
+  section{padding:70px 5%;}
+  .about-values{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#home" class="nav-brand">Pallav<span>it</span></a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#gems">Gems & Jewelry</a>
+    <a href="#sweing">Sweing Studio</a>
+    <a href="#inquiry" class="nav-cta">Inquire Now</a>
+  </div>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#about" onclick="closeMobileNav()">About</a>
+  <a href="#gems" onclick="closeMobileNav()">Gems & Jewelry</a>
+  <a href="#sweing" onclick="closeMobileNav()">Sweing Studio</a>
+  <a href="#inquiry" onclick="closeMobileNav()" style="color:var(--gold);font-weight:700;">Inquire Now →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <canvas class="hero-canvas" id="heroCanvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Authenticity · Craftsmanship · Trust</div>
+    <h1>Where <em>Gemstones</em><br>Tell Their Story</h1>
+    <p class="hero-sub">Natural precious gemstones, fine silver jewelry, and handcrafted block print textiles — ethically sourced, honestly presented, shipped worldwide from the USA.</p>
+    <div class="hero-actions">
+      <a href="#gems" class="btn-primary">💎 Explore Gems & Jewelry</a>
+      <a href="#inquiry" class="btn-outline">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-text fade-up">
+      <div class="section-tag emerald">Our Story</div>
+      <h2>Passion for the<br>Genuine & Beautiful</h2>
+      <div class="divider emerald"></div>
+      <p class="section-intro">At Pallavit, we believe every gemstone carries a story — of the earth that formed it, the hands that found it, and the person who cherishes it. We source only authentic, natural stones and handcraft pieces that honor that story.</p>
+      <div class="about-values">
+        <div class="value-card">
+          <div class="value-icon">🔍</div>
+          <div class="value-title">100% Natural</div>
+          <div class="value-desc">No synthetics, no enhancements. Every stone is exactly as nature made it.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">📸</div>
+          <div class="value-title">True-to-Life Photos</div>
+          <div class="value-desc">What you see is what you get. No filters that mislead — ever.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🚚</div>
+          <div class="value-title">Safe Shipping</div>
+          <div class="value-desc">Carefully packed, insured, and shipped securely across the USA.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">💬</div>
+          <div class="value-title">Personal Service</div>
+          <div class="value-desc">Real conversations, not bots. We answer every inquiry personally.</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual fade-up">
+      <span class="about-visual-gem">💎</span>
+      <h3>Based in the USA</h3>
+      <p>Serving gemstone lovers, collectors, and jewelry enthusiasts with handpicked natural stones and silver pieces — every piece vetted personally before it reaches you.</p>
+      <div class="about-stats">
+        <div class="stat">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Natural</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Brands</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">∞</div>
+          <div class="stat-label">Passion</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GEMS & JEWELRY -->
+<section class="gems-section" id="gems">
+  <div class="gems-header fade-up">
+    <div>
+      <div class="section-tag gold">Pallavit Collection</div>
+      <h2>Gemstones &<br>Fine Silver Jewelry</h2>
+      <div class="divider gold"></div>
+      <p class="section-intro">Each piece in our collection is hand-selected for color, clarity, and character. From Colombian emeralds to sterling silver settings — natural beauty, fairly priced.</p>
+    </div>
+  </div>
+  <div class="gems-grid">
+    <div class="gem-card fade-up">
+      <div class="gem-card-img emerald-bg">
+        <span class="gem-emoji">🟢</span>
+        <span class="gem-badge">FEATURED</span>
+      </div>
+      <div class="gem-card-body">
+        <div class="gem-card-name">Natural Emeralds</div>
+        <div class="gem-card-desc">Colombian, Zambian & Brazilian emeralds in loose stones and set pieces. Vivid color, natural inclusions — the fingerprint of authenticity.</div>
+        <div class="gem-card-tags">
+          <span class="gem-tag">Loose stones</span>
+          <span class="gem-tag">Set pieces</span>
+          <span class="gem-tag">Certified</span>
+        </div>
+      </div>
+    </div>
+    <div class="gem-card fade-up">
+      <div class="gem-card-img ruby-bg">
+        <span class="gem-emoji">🔴</span>
+      </div>
+      <div class="gem-card-body">
+        <div class="gem-card-name">Rubies & Sapphires</div>
+        <div class="gem-card-desc">Precious corundum in rich reds and deep blues. Natural, untreated where available — for the discerning collector.</div>
+        <div class="gem-card-tags">
+          <span class="gem-tag">Natural</span>
+          <span class="gem-tag">Untreated</span>
+          <span class="gem-tag">Various origins</span>
+        </div>
+      </div>
+    </div>
+    <div class="gem-card fade-up">
+      <div class="gem-card-img silver-bg">
+        <span class="gem-emoji">🪙</span>
+      </div>
+      <div class="gem-card-body">
+        <div class="gem-card-name">Sterling Silver Jewelry</div>
+        <div class="gem-card-desc">Handcrafted 925 sterling silver rings, necklaces, bracelets and earrings — set with natural gemstones or as elegant silver pieces.</div>
+        <div class="gem-card-tags">
+          <span class="gem-tag">925 Sterling</span>
+          <span class="gem-tag">Handcrafted</span>
+          <span class="gem-tag">Gem-set</span>
+        </div>
+      </div>
+    </div>
+    <div class="gem-card fade-up">
+      <div class="gem-card-img amethyst-bg">
+        <span class="gem-emoji">🟣</span>
+      </div>
+      <div class="gem-card-body">
+        <div class="gem-card-name">Semi-Precious Gems</div>
+        <div class="gem-card-desc">Amethyst, topaz, garnet, turquoise, opal and more — beautiful stones for every taste and budget.</div>
+        <div class="gem-card-tags">
+          <span class="gem-tag">Wide selection</span>
+          <span class="gem-tag">All sizes</span>
+          <span class="gem-tag">Great value</span>
+        </div>
+      </div>
+    </div>
+    <div class="gem-card fade-up">
+      <div class="gem-card-img sapphire-bg">
+        <span class="gem-emoji">💙</span>
+      </div>
+      <div class="gem-card-body">
+        <div class="gem-card-name">Estate & Vintage</div>
+        <div class="gem-card-desc">Pre-owned and estate jewelry with history and character — each piece inspected and authenticated before listing.</div>
+        <div class="gem-card-tags">
+          <span class="gem-tag">Pre-owned</span>
+          <span class="gem-tag">Authenticated</span>
+          <span class="gem-tag">Unique finds</span>
+        </div>
+      </div>
+    </div>
+    <div class="gem-card fade-up">
+      <div class="gem-card-img custom-bg">
+        <span class="gem-emoji">✨</span>
+        <span class="gem-badge" style="background:rgba(13,59,46,0.9);color:var(--gold);">CUSTOM</span>
+      </div>
+      <div class="gem-card-body">
+        <div class="gem-card-name">Custom Pieces</div>
+        <div class="gem-card-desc">Have a stone you love? Want something designed for you? We work with trusted craftsmen to create bespoke jewelry to your vision.</div>
+        <div class="gem-card-tags">
+          <span class="gem-tag">Bespoke design</span>
+          <span class="gem-tag">Your stone</span>
+          <span class="gem-tag">Consultation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="gems-cta fade-up">
+    <a href="#inquiry" class="btn-primary" style="background:var(--emerald);color:var(--cream);box-shadow:0 4px 20px rgba(13,59,46,0.25);">Inquire About a Piece →</a>
+  </div>
+</section>
+
+<!-- SWEING STUDIO -->
+<section class="sweing-section" id="sweing">
+  <div class="sweing-header fade-up">
+    <div class="sweing-brand">
+      <span style="font-size:20px;">🧵</span>
+      <div>
+        <div class="sweing-brand-name">Sweing Studio</div>
+        <div class="sweing-brand-tag">A PALLAVIT DIVISION</div>
+      </div>
+    </div>
+    <h2>Block Print<br>Textile Arts</h2>
+    <div class="divider terra"></div>
+    <p class="section-intro">Handcrafted block print textiles — where ancient tradition meets contemporary design. Each piece is printed by hand using carved wooden blocks, making every item truly one of a kind.</p>
+  </div>
+  <div class="sweing-grid">
+    <div class="sweing-card fade-up">
+      <div class="sweing-card-img block1">🧣</div>
+      <div class="sweing-card-body">
+        <div class="sweing-card-name">Block Print Scarves</div>
+        <div class="sweing-card-desc">Hand-printed scarves in natural cotton and silk — rich patterns inspired by traditional Indian block printing. Each one unique.</div>
+      </div>
+    </div>
+    <div class="sweing-card fade-up">
+      <div class="sweing-card-img block2">🛋️</div>
+      <div class="sweing-card-body">
+        <div class="sweing-card-name">Home Textiles</div>
+        <div class="sweing-card-desc">Block print cushion covers, table runners, and wall hangings — bring artisan craftsmanship into your living space.</div>
+      </div>
+    </div>
+    <div class="sweing-card fade-up">
+      <div class="sweing-card-img block3">👘</div>
+      <div class="sweing-card-body">
+        <div class="sweing-card-name">Apparel & Wraps</div>
+        <div class="sweing-card-desc">Naturally dyed block print garments and wraps — wearable art that connects you to centuries of craft tradition.</div>
+      </div>
+    </div>
+  </div>
+  <div class="coming-soon-banner fade-up">
+    <h3>🧵 Sweing Studio — Launching Soon</h3>
+    <p>Our block print collection is being curated with care. Sign up below to be notified when we launch — early subscribers get an exclusive first look and special pricing.</p>
+    <br>
+    <a href="#inquiry" class="btn-primary" style="background:var(--terra);box-shadow:0 4px 20px rgba(196,103,58,0.3);display:inline-flex;">Notify Me at Launch →</a>
+  </div>
+</section>
+
+<!-- WHY PALLAVIT -->
+<section class="why-section">
+  <div class="why-inner">
+    <div class="fade-up" style="max-width:600px;">
+      <div class="section-tag" style="color:var(--gold);">Why Choose Us</div>
+      <h2>The Pallavit Promise</h2>
+      <div class="divider gold"></div>
+      <p class="section-intro">We're a small, personal operation — which means every customer matters, every piece is genuinely inspected, and we stand behind everything we sell.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card fade-up">
+        <span class="why-icon">🌿</span>
+        <div class="why-title">Ethically Sourced</div>
+        <div class="why-desc">We know where our stones come from and work only with responsible suppliers who share our values.</div>
+      </div>
+      <div class="why-card fade-up">
+        <span class="why-icon">🔬</span>
+        <div class="why-title">Personally Verified</div>
+        <div class="why-desc">Every piece is examined in person before it's listed. We don't list anything we wouldn't be proud to give as a gift.</div>
+      </div>
+      <div class="why-card fade-up">
+        <span class="why-icon">📦</span>
+        <div class="why-title">Secure Packaging</div>
+        <div class="why-desc">Gemstones and jewelry are packed with professional-grade protection and shipped with tracking and insurance.</div>
+      </div>
+      <div class="why-card fade-up">
+        <span class="why-icon">🤝</span>
+        <div class="why-title">Honest Dealings</div>
+        <div class="why-desc">No inflated "retail" prices crossed out. No fake scarcity. Just fair prices for genuine pieces — always.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INQUIRY -->
+<section class="inquiry-section" id="inquiry">
+  <div class="inquiry-inner">
+    <div class="fade-up">
+      <div class="section-tag emerald">Get In Touch</div>
+      <h2>Let's Find Your<br>Perfect Piece</h2>
+      <div class="divider emerald"></div>
+      <p class="section-intro">Whether you're looking for a specific gemstone, want to know more about a piece, or have a custom request — we'd love to hear from you. We respond to every inquiry personally.</p>
+    </div>
+    <div class="inquiry-grid">
+      <div class="fade-up">
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:22px;margin-bottom:20px;">Contact directly</h3>
+        <div class="contact-methods">
+          <a href="https://wa.me/1YOURNUMBER" class="contact-card" target="_blank" rel="noopener">
+            <div class="contact-icon whatsapp">💬</div>
+            <div>
+              <div class="contact-label">WhatsApp</div>
+              <div class="contact-sub">Fastest response — usually within hours</div>
+            </div>
+          </a>
+          <a href="mailto:pallavitind@gmail.com" class="contact-card">
+            <div class="contact-icon email">✉️</div>
+            <div>
+              <div class="contact-label">Email</div>
+              <div class="contact-sub">pallavitind@gmail.com</div>
+            </div>
+          </a>
+          <a href="https://www.instagram.com/pallavitind" class="contact-card" target="_blank" rel="noopener">
+            <div class="contact-icon instagram">📸</div>
+            <div>
+              <div class="contact-label">Instagram</div>
+              <div class="contact-sub">@pallavitind — DM us anytime</div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="fade-up">
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:22px;margin-bottom:20px;">Send an inquiry</h3>
+        <form class="inquiry-form" id="inquiryForm">
+          <div class="form-row">
+            <div class="form-field">
+              <label>Your name</label>
+              <input type="text" placeholder="First name" required>
+            </div>
+            <div class="form-field">
+              <label>Email</label>
+              <input type="email" placeholder="your@email.com" required>
+            </div>
+          </div>
+          <div class="form-field">
+            <label>Interested in</label>
+            <select>
+              <option value="">Select a category</option>
+              <option>Natural Emeralds</option>
+              <option>Rubies & Sapphires</option>
+              <option>Sterling Silver Jewelry</option>
+              <option>Semi-Precious Gems</option>
+              <option>Estate & Vintage Jewelry</option>
+              <option>Custom Piece Request</option>
+              <option>Sweing Studio / Block Prints</option>
+              <option>General Inquiry</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Your message</label>
+            <textarea rows="4" placeholder="Tell us what you're looking for — stone type, size, budget, or anything else that helps us help you…"></textarea>
+          </div>
+          <button type="submit" class="form-submit">
+            Send Inquiry →
+          </button>
+          <p class="form-note">We respond to every inquiry personally, usually within 24 hours. No spam, ever.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">Pallav<span>it</span></div>
+        <p class="footer-desc">Natural gemstones, fine silver jewelry, and handcrafted block print textiles. Honest, personal, and passionate about what we do.</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/pallavitind" class="social-btn" target="_blank" rel="noopener" title="Instagram">📸</a>
+          <a href="https://www.facebook.com/pallavit" class="social-btn" target="_blank" rel="noopener" title="Facebook">👍</a>
+          <a href="https://wa.me/1YOURNUMBER" class="social-btn" target="_blank" rel="noopener" title="WhatsApp">💬</a>
+          <a href="mailto:pallavitind@gmail.com" class="social-btn" title="Email">✉️</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Collections</h4>
+        <ul>
+          <li><a href="#gems">Natural Emeralds</a></li>
+          <li><a href="#gems">Rubies & Sapphires</a></li>
+          <li><a href="#gems">Silver Jewelry</a></li>
+          <li><a href="#gems">Semi-Precious Gems</a></li>
+          <li><a href="#gems">Custom Pieces</a></li>
+          <li><a href="#sweing">Sweing Studio</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="#about">About Pallavit</a></li>
+          <li><a href="#inquiry">Contact Us</a></li>
+          <li><a href="https://www.instagram.com/pallavitind" target="_blank">Instagram</a></li>
+          <li><a href="mailto:pallavitind@gmail.com">Email Us</a></li>
+          <li><a href="https://wa.me/1YOURNUMBER">WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Pallavit. All rights reserved.</span>
+      <span>USA · Worldwide shipping available</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/1YOURNUMBER" class="whatsapp-float" target="_blank" rel="noopener" title="Chat on WhatsApp">
+  <span class="whatsapp-tooltip">Chat on WhatsApp</span>
+  💬
+</a>
+
+<script>
+/* ── Hero canvas animation (animated gem facets) ── */
+const canvas = document.getElementById('heroCanvas');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+
+function resize(){
+  W = canvas.width = canvas.offsetWidth;
+  H = canvas.height = canvas.offsetHeight;
+}
+
+function createParticles(){
+  particles = [];
+  const count = Math.floor((W * H) / 18000);
+  for(let i = 0; i < count; i++){
+    particles.push({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      size: Math.random() * 3 + 1,
+      speedX: (Math.random() - 0.5) * 0.3,
+      speedY: (Math.random() - 0.5) * 0.3,
+      opacity: Math.random() * 0.6 + 0.2,
+      color: Math.random() > 0.5 ? '#C9A84C' : '#FFFFFF',
+    });
+  }
+}
+
+function drawHexagon(x, y, r){
+  ctx.beginPath();
+  for(let i = 0; i < 6; i++){
+    const angle = (Math.PI / 3) * i - Math.PI / 6;
+    i === 0 ? ctx.moveTo(x + r * Math.cos(angle), y + r * Math.sin(angle))
+             : ctx.lineTo(x + r * Math.cos(angle), y + r * Math.sin(angle));
+  }
+  ctx.closePath();
+}
+
+let frame = 0;
+function animate(){
+  ctx.clearRect(0, 0, W, H);
+  frame++;
+
+  // Draw hexagonal grid
+  const size = 60;
+  const cols = Math.ceil(W / (size * 1.5)) + 2;
+  const rows = Math.ceil(H / (size * Math.sqrt(3))) + 2;
+  for(let col = -1; col < cols; col++){
+    for(let row = -1; row < rows; row++){
+      const x = col * size * 1.5;
+      const y = row * size * Math.sqrt(3) + (col % 2) * size * Math.sqrt(3) / 2;
+      const pulse = Math.sin(frame * 0.01 + col * 0.3 + row * 0.5) * 0.15 + 0.15;
+      ctx.strokeStyle = `rgba(201,168,76,${pulse})`;
+      ctx.lineWidth = 0.5;
+      drawHexagon(x, y, size * 0.9);
+      ctx.stroke();
+    }
+  }
+
+  // Draw particles
+  particles.forEach(p => {
+    p.x += p.speedX; p.y += p.speedY;
+    if(p.x < 0) p.x = W; if(p.x > W) p.x = 0;
+    if(p.y < 0) p.y = H; if(p.y > H) p.y = 0;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fillStyle = p.color;
+    ctx.globalAlpha = p.opacity * (Math.sin(frame * 0.02 + p.x) * 0.3 + 0.7);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  });
+
+  requestAnimationFrame(animate);
+}
+
+resize();
+createParticles();
+animate();
+window.addEventListener('resize', () => { resize(); createParticles(); });
+
+/* ── Mobile nav ── */
+const navToggle = document.getElementById('navToggle');
+const mobileNav = document.getElementById('mobileNav');
+navToggle.addEventListener('click', () => {
+  mobileNav.classList.toggle('open');
+});
+function closeMobileNav(){ mobileNav.classList.remove('open'); }
+
+/* ── Scroll animations ── */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+/* ── Inquiry form — Formspree ── */
+document.getElementById('inquiryForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const btn = this.querySelector('.form-submit');
+  const name = this.querySelector('input[type="text"]').value.trim();
+  const email = this.querySelector('input[type="email"]').value.trim();
+  const interest = this.querySelector('select').value;
+  const message = this.querySelector('textarea').value.trim();
+
+  if(!name || !email || !message){
+    showFormMsg('Please fill in your name, email and message.', 'error');
+    return;
+  }
+
+  btn.disabled = true;
+  btn.innerHTML = 'Sending…';
+
+  try {
+    const res = await fetch('https://formspree.io/f/mzdlozqe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ name, email, interest: interest || 'General', message })
+    });
+    const data = await res.json();
+    if(res.ok){
+      showFormMsg('Thank you ' + name + '! We will get back to you within 24 hours.', 'success');
+      document.getElementById('inquiryForm').reset();
+    } else {
+      showFormMsg('Something went wrong. Please try again.', 'error');
+    }
+  } catch(err) {
+    showFormMsg('Network error. Please email us at pallavitind@gmail.com', 'error');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = 'Send Inquiry →';
+  }
+});
+
+function showFormMsg(msg, type){
+  let el = document.getElementById('formMsg');
+  if(!el){
+    el = document.createElement('div');
+    el.id = 'formMsg';
+    el.style.cssText = 'margin-top:12px;padding:12px 16px;border-radius:10px;font-size:14px;font-weight:500;text-align:center;';
+    document.getElementById('inquiryForm').appendChild(el);
+  }
+  el.style.background = type === 'success' ? '#E8F4EE' : '#FAEAEA';
+  el.style.color = type === 'success' ? '#1A6B4A' : '#B83232';
+  el.style.border = type === 'success' ? '1px solid #1A6B4A40' : '1px solid #B8323240';
+  el.textContent = msg;
+  if(type === 'success') setTimeout(function(){ el.remove(); }, 6000);
+}
+
+/* ── Nav scroll effect ── */
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('mainNav');
+  if(window.scrollY > 50){
+    nav.style.height = '58px';
+    nav.style.boxShadow = '0 4px 20px rgba(0,0,0,0.2)';
+  } else {
+    nav.style.height = '68px';
+    nav.style.boxShadow = 'none';
+  }
+});
+</script>
+</body>
+</html>
